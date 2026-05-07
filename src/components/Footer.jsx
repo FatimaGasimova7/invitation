@@ -28,10 +28,7 @@ const Footer = () => {
         </a>
       </div>
 
-      {/* Text */}
-      <p className="mt-8 text-sm tracking-[0.35em] lowercase text-[#b59d7f]">
-        by devetname.luxury
-      </p>
+     
     </footer>
   );
 };

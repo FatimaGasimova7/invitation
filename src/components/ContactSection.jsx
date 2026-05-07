@@ -38,7 +38,7 @@ const ContactSection = () => {
       {/* ── DRESS CODE ── */}
       <p
         className="uppercase tracking-[0.4em] text-[#b8a898] mb-3 font-light"
-        style={{ fontFamily: "'Cinzel', serif", fontSize: "10px" }}
+        style={{ fontFamily: "'Cinzel', serif", fontSize: "12px" }}
       >
         Dress Code
       </p>

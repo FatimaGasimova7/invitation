@@ -88,7 +88,7 @@ const Program = () => {
 
   return (
     <section
-      className="w-full py-24 px-6 flex flex-col items-center"
+      className="w-full py-1 px-6 flex flex-col items-center"
       style={{ backgroundColor: "#FBFAF9" }}
     >
       {/* TITLE */}

@@ -1,40 +1,46 @@
 import { useEffect, useState } from "react";
-const WEDDING_DATE = new Date("2025-04-16T00:00:00");
+
+const WEDDING_TIMESTAMP = Date.UTC(2026, 5, 5, 20, 0, 0);
+
+function getTimeLeft() {
+  const diff = WEDDING_TIMESTAMP - Date.now();
+  if (diff <= 0) return { days: "00", hours: "00", minutes: "00", seconds: "00" };
+
+  const pad = (n) => String(Math.floor(n)).padStart(2, "0");
+  const totalSeconds = Math.floor(diff / 1000);
+
+  return {
+    days:    pad(totalSeconds / 86400),
+    hours:   pad((totalSeconds % 86400) / 3600),
+    minutes: pad((totalSeconds % 3600) / 60),
+    seconds: pad(totalSeconds % 60),
+  };
+}
 
 const useCountdown = () => {
-  const [time, setTime] = useState({ days: "00", hours: "00", minutes: "00", seconds: "00" });
+  const [time, setTime] = useState(getTimeLeft);
 
   useEffect(() => {
-    const update = () => {
-      const now = new Date();
-      const diff = WEDDING_DATE - now;
-
-      if (diff <= 0) {
-        setTime({ days: "00", hours: "00", minutes: "00", seconds: "00" });
-        return;
-      }
-
-      const pad = (n) => String(Math.floor(n)).padStart(2, "0");
-      setTime({
-        days:    pad(diff / (1000 * 60 * 60 * 24)),
-        hours:   pad((diff / (1000 * 60 * 60)) % 24),
-        minutes: pad((diff / (1000 * 60)) % 60),
-        seconds: pad((diff / 1000) % 60),
-      });
-    };
-
-    update();
-    const timer = setInterval(update, 1000);
+    const timer = setInterval(() => setTime(getTimeLeft()), 1000);
     return () => clearInterval(timer);
   }, []);
 
   return time;
 };
 
+const Separator = () => (
+  <div
+    className="text-[#c9a96e] text-3xl font-light mt-2 hidden sm:block"
+    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+  >
+    ·
+  </div>
+);
+
 const CountdownItem = ({ value, label }) => (
-  <div className="flex flex-col items-center gap-1">
+  <div className="flex flex-col items-center gap-1 w-[42%] sm:w-auto">
     <span
-      className="text-4xl sm:text-5xl md:text-6xl font-light text-[#2c2418] tracking-wider"
+      className="text-4xl sm:text-5xl md:text-6xl font-light text-[#2c2418] tracking-wider tabular-nums"
       style={{ fontFamily: "'Cinzel', serif" }}
     >
       {value}
@@ -54,13 +60,11 @@ const InvitationSection = () => {
   return (
     <section
       id="next-section"
-      className="w-full min-h-screen flex flex-col items-center justify-center py-24 px-6"
+      className="w-full min-h-screen flex flex-col items-center justify-center  py-24 px-6"
       style={{ backgroundColor: "#FBFAF9" }}
     >
-      {/* TOP DIVIDER */}
       <div className="w-px h-16 mb-14" style={{ backgroundColor: "#c9a96e" }} />
 
-      {/* MAIN TEXT — Azerbaijani */}
       <p
         className="text-center text-[#3d3028] max-w-xl leading-relaxed mb-4"
         style={{
@@ -75,9 +79,8 @@ const InvitationSection = () => {
         sizi də dəvət edirik
       </p>
 
-      {/* SUBTEXT — English */}
       <p
-        className="text-center text-[#a09080] max-w-md leading-relaxed mb-16"
+        className="text-center text-[#a09080] max-w-md leading-relaxed mb-10"
         style={{
           fontFamily: "'Cormorant Garamond', serif",
           fontSize: "clamp(13px, 1.8vw, 16px)",
@@ -87,20 +90,17 @@ const InvitationSection = () => {
         We invite you to the most beautiful page of our story written with love
       </p>
 
-      {/* DATE */}
       <p
-        className="mb-3 leading-none"
+        className="mb-5  leading-none"
         style={{
           fontFamily: "'Pinyon Script', cursive",
           fontSize: "clamp(60px, 10vw, 96px)",
           color: "#c9a96e",
         }}
       >
-        16 Aprel
+        6 İyun
       </p>
-
-      {/* LOCATION */}
-      <p
+<p
         className="tracking-[0.35em] uppercase text-[#a09080] mb-16 text-center"
         style={{
           fontFamily: "'Cinzel', serif",
@@ -108,21 +108,19 @@ const InvitationSection = () => {
           fontWeight: 300,
         }}
       >
-        Qız Toyu &nbsp;•&nbsp; Xatimə Şadlıq Sarayı
+        Böyük məmnuniyyət hissi ilə sizi, toy günümüzün sevincini bizimlə bölüşməyə dəvət edirik
       </p>
 
-      {/* COUNTDOWN */}
-      <div className="flex items-start gap-8 sm:gap-12 md:gap-16 mb-16">
-        <CountdownItem value={days}    label="Gün"     />
-        <div className="text-[#c9a96e] text-3xl font-light mt-2" style={{ fontFamily: "'Cormorant Garamond', serif" }}>·</div>
-        <CountdownItem value={hours}   label="Saat"    />
-        <div className="text-[#c9a96e] text-3xl font-light mt-2" style={{ fontFamily: "'Cormorant Garamond', serif" }}>·</div>
-        <CountdownItem value={minutes} label="Dəqiqə"  />
-        <div className="text-[#c9a96e] text-3xl font-light mt-2" style={{ fontFamily: "'Cormorant Garamond', serif" }}>·</div>
-        <CountdownItem value={seconds} label="Saniyə"  />
+      <div className="flex flex-wrap justify-center items-start gap-y-8 gap-x-6 sm:flex-nowrap sm:gap-x-10 md:gap-x-16 mb-16 max-w-[320px] sm:max-w-none">
+        <CountdownItem value={days}    label="Gün"    />
+        <Separator />
+        <CountdownItem value={hours}   label="Saat"   />
+        <Separator />
+        <CountdownItem value={minutes} label="Dəqiqə" />
+        <Separator />
+        <CountdownItem value={seconds} label="Saniyə" />
       </div>
 
-      {/* BOTTOM DIVIDER */}
       <div className="w-px h-16" style={{ backgroundColor: "#c9a96e" }} />
     </section>
   );
