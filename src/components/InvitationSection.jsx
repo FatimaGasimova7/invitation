@@ -1,8 +1,4 @@
 import { useEffect, useState } from "react";
-
-// ⚠️ index.html <head> içinə əlavə et (hələ əlavə etməmisənsə):
-// <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cinzel:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
-
 const WEDDING_DATE = new Date("2025-04-16T00:00:00");
 
 const useCountdown = () => {
